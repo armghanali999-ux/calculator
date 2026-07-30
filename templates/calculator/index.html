@@ -1,0 +1,143 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0eee8" />
+    <meta name="application-name" content="Armaghan Calculator" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Armaghan" />
+    <meta
+      name="description"
+      content="A responsive basic and scientific calculator with no installation required."
+    />
+    <title>Armaghan Calculator</title>
+    <link
+      rel="manifest"
+      href="{% static 'calculator/manifest.webmanifest' %}"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="{% static 'calculator/icons/icon-192.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'calculator/icons/icon-192.png' %}"
+    />
+    <link rel="stylesheet" href="{% static 'calculator/styles.css' %}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <section class="calculator-card basic" id="calculator">
+        <header class="calculator-header">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <div>
+              <p class="eyebrow">Precision calculator</p>
+              <h1>Armaghan</h1>
+            </div>
+          </div>
+
+          <button
+            class="mode-switch"
+            id="modeSwitch"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to scientific mode"
+          >
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb" id="switchThumb">01</span>
+            </span>
+            <span id="modeLabel">Basic</span>
+          </button>
+        </header>
+
+        <div class="theme-picker" role="group" aria-label="Choose interface design">
+          <span class="theme-picker-label">Interface</span>
+          <div class="theme-options">
+            <button
+              class="theme-option active"
+              type="button"
+              data-theme-choice="studio"
+              aria-pressed="true"
+            >
+              <span class="theme-swatch studio-swatch" aria-hidden="true"></span>
+              Studio
+            </button>
+            <button
+              class="theme-option"
+              type="button"
+              data-theme-choice="midnight"
+              aria-pressed="false"
+            >
+              <span class="theme-swatch midnight-swatch" aria-hidden="true"></span>
+              Midnight
+            </button>
+            <button
+              class="theme-option"
+              type="button"
+              data-theme-choice="ocean"
+              aria-pressed="false"
+            >
+              <span class="theme-swatch ocean-swatch" aria-hidden="true"></span>
+              Ocean
+            </button>
+          </div>
+        </div>
+
+        <section class="display" aria-live="polite" aria-atomic="true">
+          <div class="display-toolbar">
+            <div class="angle-switch" aria-label="Trigonometry angle unit">
+              <button id="degButton" class="active" type="button" aria-pressed="true">DEG</button>
+              <button id="radButton" type="button" aria-pressed="false">RAD</button>
+            </div>
+            <span class="keyboard-status">
+              <span class="status-dot"></span>
+              Ready
+            </span>
+          </div>
+
+          <div class="display-content">
+            <p class="previous-expression" id="previousExpression">&nbsp;</p>
+            <output class="current-expression" id="currentExpression">0</output>
+          </div>
+        </section>
+
+        <div class="keypad-shell">
+          <div class="scientific-pad" id="scientificPad" aria-hidden="true"></div>
+          <div class="basic-pad" id="basicPad"></div>
+        </div>
+
+        <p class="keyboard-help">
+          <kbd>Enter</kbd> calculate <span>·</span>
+          <kbd>Backspace</kbd> edit <span>·</span>
+          <kbd>Esc</kbd> clear
+        </p>
+      </section>
+
+      <aside class="history-panel">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">Your session</p>
+            <h2>History</h2>
+          </div>
+          <button id="clearHistory" type="button" disabled>Clear</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-history">
+            <span aria-hidden="true">↗</span>
+            <p>Completed calculations will appear here.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="{% static 'calculator/app.js' %}"></script>
+  </body>
+</html>
